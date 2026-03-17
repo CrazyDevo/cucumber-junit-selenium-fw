@@ -1,0 +1,26 @@
+{
+  "LoginPage": {
+    "usernameInput": {
+      "type": "name",
+      "value": "username"
+    },
+    "passwordInput": {
+      "type": "name",
+      "value": "password"
+    },
+    "loginButton": {
+      "type": "id",
+      "value": "wooden_spoon"
+    },
+    "loginPageTitle": {
+      "type": "tagName",
+      "value": "h2"
+    }
+  },
+  "DashboardPage": {
+    "welcomeText": {
+      "type": "xpath",
+      "value": "//h1[contains(text(),'Welcome')]"
+    }
+  }
+}
