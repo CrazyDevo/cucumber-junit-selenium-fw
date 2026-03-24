@@ -43,6 +43,27 @@
 
 </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version>
+                <configuration>
 
+                    <!-- Run only runner -->
+                    <includes>
+                        <include>**/CukesRunner.java</include>
+                    </includes>
+
+                    <!-- Parallel execution -->
+                    <parallel>methods</parallel>
+                    <threadCount>4</threadCount>
+                    <perCoreThreadCount>false</perCoreThreadCount>
+
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

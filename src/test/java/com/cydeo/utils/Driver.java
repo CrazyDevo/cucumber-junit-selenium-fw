@@ -9,48 +9,50 @@ import java.time.Duration;
 
 public class Driver {
 
+    private Driver() {}
 
-    private Driver() {
-    }
-
-    private static WebDriver driver;
+    private static ThreadLocal<WebDriver> driverPool = new ThreadLocal<>();
 
     public static WebDriver getDriver() {
 
+        if (driverPool.get() == null) {
 
+            String browser = System.getProperty("browser");
 
-        if (driver==null){ //Singleton design pattern
+            if (browser == null) {
+                browser = ConfigurationReader.get("browser");
+            }
 
-            String browser = ConfigurationReader.get("browser");
+            WebDriver driver;
 
-            if (browser.equalsIgnoreCase("chrome")) {
-                driver = new ChromeDriver();
-            } else if (browser.equalsIgnoreCase("firefox")) {
-                driver=new FirefoxDriver();
-            } else if (browser.equalsIgnoreCase("ie")) {
-                driver=new InternetExplorerDriver();
+            switch (browser.toLowerCase()) {
+                case "chrome":
+                    driver = new ChromeDriver();
+                    break;
+                case "firefox":
+                    driver = new FirefoxDriver();
+                    break;
+                case "ie":
+                    driver = new InternetExplorerDriver();
+                    break;
+                default:
+                    throw new RuntimeException("Invalid browser: " + browser);
             }
 
             driver.manage().window().maximize();
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 
+            driverPool.set(driver);
         }
 
-
-      return driver;
+        return driverPool.get();
     }
 
-    public static void closeDriver(){
+    public static void closeDriver() {
 
-        if (driver!=null){
-            driver.quit(); //driver=null
-            driver = null;
-
+        if (driverPool.get() != null) {
+            driverPool.get().quit();
+            driverPool.remove(); // very important
         }
-
-
     }
-
-
-
 }

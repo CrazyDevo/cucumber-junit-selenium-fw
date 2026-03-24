@@ -17,7 +17,7 @@ import org.junit.runner.RunWith;
         features = "src/test/resources/features",
         glue = "com/cydeo/step_definitions",
         tags = "@wip",
-        dryRun = true
+        dryRun = false
         //snippets = CucumberOptions.SnippetType.CAMELCASE
 
 )
